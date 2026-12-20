@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <radialGradient id="planet" cx=".38" cy=".04" r=".95"><stop stop-color="#b1dcff"/><stop offset=".12" stop-color="#477fff"/><stop offset=".3" stop-color="#1531cc"/><stop offset=".51" stop-color="#30208e"/><stop offset=".72" stop-color="#6423a2"/><stop offset="1" stop-color="#130e34"/></radialGradient>
+  <radialGradient id="rim" cx=".55" cy=".55" r=".52"><stop offset=".74" stop-color="#1a1458" stop-opacity="0"/><stop offset=".94" stop-color="#788dff" stop-opacity=".15"/><stop offset="1" stop-color="#bd9dff" stop-opacity=".85"/></radialGradient>
+  <linearGradient id="ring" x2="0" y2="1"><stop stop-color="#8674ff" stop-opacity=".1"/><stop offset=".5" stop-color="#aa5afa" stop-opacity=".8"/><stop offset="1" stop-color="#402187" stop-opacity=".2"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".012 .065" numOctaves="3" seed="8"/></filter>
+  <clipPath id="disc"><circle cx="700" cy="675" r="420"/></clipPath>
+  <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="700" cy="650" rx="690" ry="110" fill="none" stroke="#7939ea" stroke-width="19" opacity=".35" filter="url(#blur)"/>
+<g fill="none" stroke="url(#ring)"><ellipse cx="700" cy="650" rx="680" ry="100" stroke-width="16"/><ellipse cx="700" cy="650" rx="655" ry="92" stroke-width="4"/><ellipse cx="700" cy="650" rx="700" ry="110" stroke-width="3"/></g>
+<circle cx="700" cy="675" r="420" fill="url(#planet)"/>
+<g clip-path="url(#disc)" opacity=".17" style="mix-blend-mode:soft-light"><rect x="250" y="250" width="900" height="510" filter="url(#grain)"/></g>
+<circle cx="700" cy="675" r="420" fill="url(#rim)"/>
+</svg>

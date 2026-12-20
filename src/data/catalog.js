@@ -1,10 +1,31 @@
 const nasa = (path) => 'https://science.nasa.gov/' + path;
 const A = '/assets/';
+export const planetHistory = {
+  mercury: ['Known since antiquity','Mercury has been observed for thousands of years. Mariner 10 returned the first close-up spacecraft images in 1974.','About 4.5 billion years'],
+  venus: ['Known since antiquity','Venus has been recorded by ancient observers. Mariner 2 made the first successful planetary flyby in 1962.','About 4.5 billion years'],
+  earth: ['Recognized as a planet in the modern model in 1543','Earth has no discovery date. Copernicus published his heliocentric model in 1543, placing Earth among the planets orbiting the Sun.','About 4.54 billion years'],
+  mars: ['Known since antiquity','Mars has been visible to observers for thousands of years. Mariner 4 returned the first close-up images in 1965.','About 4.5 billion years'],
+  jupiter: ['Known since antiquity','Jupiter was familiar to ancient observers. Galileo observed four of its largest moons in 1610.','About 4.5 billion years'],
+  saturn: ['Known since antiquity','Saturn was visible to ancient astronomers. Galileo first observed its unusual shape through a telescope in 1610.','About 4.5 billion years'],
+  uranus: ['Discovered in 1781','William Herschel identified Uranus in telescopic observations. It was later recognized as a planet.','About 4.5 billion years'],
+  neptune: ['Discovered in 1846','Johann Galle and Heinrich d’Arrest observed Neptune following mathematical predictions of its position.','About 4.5 billion years']
+};
+const planetDetails = {
+  mercury: ['Rocky terrestrial planet','No moons','Surface temperatures range from about −180 °C at night to 430 °C during the day.'],
+  venus: ['Rocky terrestrial planet','No moons','The dense atmosphere drives surface temperatures to about 465 °C.'],
+  earth: ['Rocky terrestrial planet','Moon','Earth’s surface has an average temperature of about 15 °C.'],
+  mars: ['Rocky terrestrial planet','Phobos and Deimos','Mars has a cold surface, averaging roughly −65 °C.'],
+  jupiter: ['Gas giant','Io, Europa, Ganymede and Callisto','Jupiter has no solid surface. Temperatures near the cloud tops are roughly −145 °C.'],
+  saturn: ['Gas giant','Titan and Enceladus','Saturn has no solid surface. Its upper atmosphere is extremely cold.'],
+  uranus: ['Ice giant','Miranda, Ariel, Umbriel, Titania and Oberon','Methane in the atmosphere contributes to its blue-green appearance.'],
+  neptune: ['Ice giant','Triton','Neptune has a cold upper atmosphere with powerful winds.']
+};
 const planet = (id, name, description, diameter, mass, gravity, orbit, rotation, distance, atmosphere, extra = {}) => ({
   id, name, category: 'solar', type: 'Planet', image: A + 'planets/' + id + '.jpg',
-  source: nasa(id + '/facts/'), credit: 'NASA / JPL-Caltech',
+  source: nasa(id + '/' + (['venus','jupiter','neptune'].includes(id)?id+'-facts/':'facts/')), credit: 'NASA / JPL-Caltech',
   description, facts: { Diameter: diameter, Mass: mass, 'Surface gravity': gravity, 'Orbital period': orbit,
-    'Rotation period': rotation, 'Mean distance from Sun': distance, Atmosphere: atmosphere }, ...extra
+    'Rotation period': rotation, 'Mean distance from Sun': distance, Atmosphere: atmosphere,
+    Classification:planetDetails[id][0], 'Notable moons':planetDetails[id][1] }, temperatureNote:planetDetails[id][2], ...extra
 });
 
 export const objects = [

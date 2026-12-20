@@ -61,6 +61,21 @@ img { display: block; max-width: 100%; }
   linear-gradient(90deg,#050505 0%,rgba(5,5,5,.97) 12%,rgba(5,5,5,.86) 27%,rgba(5,5,5,.5) 46%,rgba(5,5,5,.07) 75%),
   linear-gradient(0deg,rgba(5,5,5,.87) 0%,rgba(5,5,5,.13) 25%,transparent 62%,rgba(5,5,5,.27) 100%); }
 .hero::after { content: ""; position: absolute; pointer-events: none; inset: auto 0 0; height: 1px; background: rgba(255,255,255,.17); }
+.luxury-hero:not(.photo-hero) { background: radial-gradient(ellipse at 53% 40%,#152044 0%,#0a1021 43%,#05070e 78%); }
+.orbital-sky, .orbital-art { position: absolute; inset: 0; pointer-events: none; }
+.orbital-sky { z-index: -3; background: url('/assets/backgrounds/stars.svg') center/cover; opacity: .75; }
+.orbital-art { z-index: -2; background: url('/assets/backgrounds/orbital-illustration.svg') center bottom/cover no-repeat; }
+.luxury-hero:not(.photo-hero) .hero-content { top: 17%; left: 5.2%; width: 89.6%; transform: none; }
+.luxury-hero:not(.photo-hero) .hero h1 { font-size: clamp(43px,5.1vw,86px); line-height: 1.08; letter-spacing: -.06em; margin: 18px 0; }
+.luxury-hero:not(.photo-hero) .hero h1 span { color: #b8bdcc; }
+.luxury-hero:not(.photo-hero) .hero-content > p { position: absolute; right: 0; top: 28px; max-width: 265px; text-align: right; color: #d2d5df; font-size: clamp(15px,1.25vw,20px); }
+.luxury-hero:not(.photo-hero) .hero-actions { position: fixed; position: absolute; top: calc(75svh - 17svh); left: 50%; transform: translateX(-50%); justify-content: center; width: max-content; margin: 0; }
+.luxury-hero .primary-button, .luxury-hero .outline-button { border-radius: 100px; padding: 0 24px; min-height: 49px; }
+.luxury-hero .primary-button { background: #f5f5f7; border-color: #f5f5f7; }
+.luxury-hero:not(.photo-hero) .hero-bottom { left: 5.2%; }
+.planet-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.planet-highlights > div { display: grid; align-content: start; gap: 8px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #141414; }
+.planet-highlights strong { font-weight: 550; line-height: 1.4; }
 .hero-content { position: absolute; left: 7.2%; top: 50%; transform: translateY(-46%); width: 85%; max-width: 1500px; }
 .eyebrow, .micro { text-transform: uppercase; font-size: 10px; font-weight: 650; letter-spacing: .21em; color: #c5c5c5; }
 .eyebrow { display: flex; align-items: center; gap: 13px; }
@@ -253,6 +268,12 @@ select { background: #141414; color: #eee; border: 1px solid var(--border); bord
   .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 720px) {
+  .luxury-hero:not(.photo-hero) .hero-content { top: 15%; left: 6%; width: 88%; }
+  .luxury-hero:not(.photo-hero) .hero h1 { font-size: clamp(38px,9vw,60px); }
+  .luxury-hero:not(.photo-hero) .hero-content > p { position: static; text-align: left; max-width: 330px; font-size: 15px; }
+  .luxury-hero:not(.photo-hero) .hero-actions { top: calc(73svh - 15svh); width: 100%; flex-wrap: wrap; }
+  .orbital-art { background-size: auto 75%; }
+  .planet-highlights { grid-template-columns: 1fr; }
   .guide-grid { grid-template-columns: 1fr; }
   .header-inner { height: 66px; padding: 0 18px; }
   .brand { gap: 6px; }

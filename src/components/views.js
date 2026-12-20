@@ -1,5 +1,5 @@
 import { icon, logo } from './icons.js';
-import { objects, universes, missions, discoveries, concepts, guides } from '../data/catalog.js';
+import { objects, universes, missions, discoveries, concepts, guides, planetHistory } from '../data/catalog.js';
 
 export const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action = (name,label,cls='outline-button',ico='') => '<button class="'+cls+'" data-action="'+name+'">'+(ico?icon(ico):'')+label+'</button>';
@@ -23,15 +23,15 @@ export const slides=[
 ];
 export function home(index=0) {
   const s=slides[index];
-  return header('home')+'<main><section class="hero" aria-label="SOUL COSMOS introduction">'+
-    '<div class="hero-image" style="background-image:url('+s.image+')"></div><div class="hero-shade"></div>'+
+  return header('home')+'<main><section class="hero luxury-hero '+(index?'photo-hero':'')+'" aria-label="SOUL COSMOS introduction">'+
+    (index?'<div class="hero-image" style="background-image:url('+s.image+')"></div><div class="hero-shade"></div>':'<div class="orbital-sky"></div><div class="orbital-art" role="img" aria-label="Decorative illustration of a luminous ringed planet"></div>')+
     '<div class="hero-content"><div class="eyebrow"><span class="line"></span>A NEW PERSPECTIVE ON THE UNIVERSE</div>'+
-    '<h1>Explore the infinite.<br><span>Discover the extraordinary.</span></h1>'+
+    '<h1>Explore the universe.<br><span>Discover its stories.</span></h1>'+
     '<p>Journey through planets, stars, galaxies, distant worlds, and the history of space exploration.</p>'+
     '<div class="hero-actions">'+route('explore','EXPLORE THE UNIVERSE '+icon('arrow',19),'primary-button')+
     '<button class="outline-button" data-action="random">DISCOVER SOMETHING NEW '+icon('spark',18)+'</button></div></div>'+
     '<div class="hero-bottom"><button class="scroll-cue" data-action="scroll">'+icon('down',17)+'<span>SCROLL TO EXPLORE</span></button>'+
-    '<div class="image-caption"><div class="caption-copy"><span class="micro">FEATURED OBSERVATION</span><strong>'+s.title+'</strong><small>'+s.credit+'</small></div>'+
+    '<div class="image-caption"><div class="caption-copy"><span class="micro">'+(index?'FEATURED OBSERVATION':'SOUL COSMOS')+'</span><strong>'+(index?s.title:'Orbital study')+'</strong><small>'+(index?s.credit:'Decorative illustration')+'</small></div>'+
     '<div class="slide-controls"><span class="slide-count">'+String(index+1).padStart(2,'0')+' <i>/</i> 05</span>'+
     '<button class="icon-button" data-action="slide-prev" aria-label="Previous image">'+icon('back',17)+'</button>'+
     '<button class="icon-button" data-action="slide-next" aria-label="Next image">'+icon('arrow',17)+'</button></div></div></div></section>'+
@@ -121,14 +121,17 @@ export function footer() {
     '<div class="footer-credit">SOUMADIP ORBIT UNIVERSAL LABS<br><span>Explore Every World. Discover Every Story.</span></div></footer>';
 }
 export function objectView(o,saved,related) {
+  const history=planetHistory[o.id];
   return '<div class="object-sheet" role="dialog" aria-modal="true" aria-label="'+esc(o.name)+' information">'+
     '<div class="object-nav"><button class="small-button" data-action="back-object">'+icon('back',17)+' Back to exploration</button>'+
     '<button class="icon-button" data-action="bookmark-object" data-id="'+o.id+'" aria-label="'+(saved?'Remove bookmark':'Bookmark object')+'" aria-pressed="'+saved+'">'+icon('bookmark')+'</button>'+
     '<button class="icon-button" data-action="back-object" aria-label="Close object information">'+icon('close')+'</button></div>'+
     '<div class="object-layout"><div class="object-art">'+(o.image?'<img src="'+o.image+'" alt="'+esc(o.name)+'">':'<div class="object-placeholder">'+logo(120)+'<span>Illustrative placeholder</span></div>')+
     '<small>'+esc(o.credit||'Illustrative placeholder')+'</small></div><div class="object-copy"><div class="eyebrow"><span class="line"></span>'+esc(o.type)+'</div>'+
-    '<h1>'+esc(o.name)+'</h1><p class="object-intro">'+esc(o.description)+'</p><h2>Scientific profile</h2>'+
+    '<h1>'+esc(o.name)+'</h1><p class="object-intro">'+esc(o.description)+'</p>'+
+    (history?'<div class="planet-highlights"><div><span class="micro">FORMATION AGE</span><strong>'+history[2]+'</strong></div><div><span class="micro">DISCOVERY</span><strong>'+history[0]+'</strong></div></div><h2>Discovery & history</h2><p class="object-intro">'+history[1]+'</p><p class="source-note">Formation ages are estimates from the early solar system. A planet’s year is its orbital period around the Sun.</p>':'')+'<h2>Scientific profile</h2>'+
     '<dl class="facts">'+Object.entries(o.facts).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
+    (o.temperatureNote?'<h2>Environment</h2><p class="object-intro">'+esc(o.temperatureNote)+'</p>':'')+
     (o.notes?'<p>'+esc(o.notes)+'</p>':'')+'<a class="text-link" href="'+o.source+'" target="_blank" rel="noreferrer">Scientific source '+icon('external',16)+'</a>'+
     '<h2>Related objects</h2><div class="related">'+related.map(r=>'<button class="small-button" data-object="'+r.id+'">'+esc(r.name)+' '+icon('arrow',15)+'</button>').join('')+'</div></div></div></div>';
 }
