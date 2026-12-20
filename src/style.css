@@ -63,8 +63,9 @@ img { display: block; max-width: 100%; }
 .hero::after { content: ""; position: absolute; pointer-events: none; inset: auto 0 0; height: 1px; background: rgba(255,255,255,.17); }
 .luxury-hero:not(.photo-hero) { background: radial-gradient(ellipse at 53% 40%,#152044 0%,#0a1021 43%,#05070e 78%); }
 .orbital-sky, .orbital-art { position: absolute; inset: 0; pointer-events: none; }
-.orbital-sky { z-index: -3; background: url('/assets/backgrounds/stars.svg') center/cover; opacity: .75; }
-.orbital-art { z-index: -2; background: url('/assets/backgrounds/orbital-illustration.svg') center bottom/cover no-repeat; }
+.orbital-sky { z-index: 0; background: url('/assets/backgrounds/stars.svg') center/cover; opacity: .75; }
+.orbital-art { z-index: 1; background: url('/assets/backgrounds/orbital-illustration.svg') center bottom/cover no-repeat; }
+.luxury-hero .hero-content, .luxury-hero .hero-bottom { z-index: 2; }
 .luxury-hero:not(.photo-hero) .hero-content { top: 17%; left: 5.2%; width: 89.6%; transform: none; }
 .luxury-hero:not(.photo-hero) .hero h1 { font-size: clamp(43px,5.1vw,86px); line-height: 1.08; letter-spacing: -.06em; margin: 18px 0; }
 .luxury-hero:not(.photo-hero) .hero h1 span { color: #b8bdcc; }
