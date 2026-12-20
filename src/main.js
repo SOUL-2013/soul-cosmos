@@ -57,7 +57,7 @@ function renderRoute(){
       import('./scenes/explorer.js').then(({mountExplorer})=>{
         if(generation!==sceneGeneration)return;
         scene=mountExplorer(document.querySelector('#scene-host'),sceneId,prefs,id=>openObject(id));
-      }).catch(()=>{const h=document.querySelector('#scene-host');if(h)h.textContent='The 3D scene could not load. Use Objects to browse the catalog.';});
+      }).catch(error=>{console.error('Explorer could not start',error);const h=document.querySelector('#scene-host');if(h)h.textContent='The 3D scene could not load. Use Objects to browse the catalog. '+error.message;});
     }
   }
   if(route.id!==objectId){
